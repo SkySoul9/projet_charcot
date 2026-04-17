@@ -23,7 +23,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self.mainWidget = QtWidgets.QFrame()
         self.mainLayout= QtWidgets.QVBoxLayout()
         
-        self.file_path=os.path.join(os.getcwd(),"plot.html")
+        self.file_path=os.path.join(os.getcwd(),"graph3.html")
+        print("path",self.file_path)
         self.browser = QtWebEngineWidgets.QWebEngineView()
         self.update_plotly_figure() #Fonction d'update defini plus bas
 
@@ -46,15 +47,12 @@ class MainWindow(QtWidgets.QMainWindow):
     #fonction d'évenement
     def update_plotly_html(self, fig: Figure):
         html = fig.to_html()
-        with open('graph2.html','w', encoding="utf-8") as f:
+        with open(self.file_path,'w', encoding="utf-8") as f:
             f.write(html)
-
-
 
     def update_browser_contents(self, fig: Figure):
         self.update_plotly_html(fig)
-        path = os.path.abspath('graph2.html') 
-        url = QtCore.QUrl.fromLocalFile(path)
+        url = QtCore.QUrl.fromLocalFile(self.file_path)
         self.browser.load(url)  # load necéssite un url absolue
 
     def update_plotly_figure(self):
